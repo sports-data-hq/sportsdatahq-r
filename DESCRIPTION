@@ -1,0 +1,29 @@
+Package: sportsdatahq
+Type: Package
+Title: Sports Data from the 'SportsDataHQ' Web Services
+Version: 0.1.0
+Authors@R: c(
+    person("Noah Owsiany", email = "support@sportsdatahq.com", role = c("aut", "cre")),
+    person("OWSH Unlimited LLC", role = "cph"))
+Description: Client for the 'SportsDataHQ' sports data web services. Provides one
+    function per tool for basketball, American football, hockey, baseball,
+    soccer, tennis, golf, mixed martial arts and cricket data: schedules,
+    results, box scores, play-by-play, player and team statistics, ratings and
+    betting lines. Responses are returned as data frames when they hold rows
+    and as lists otherwise. Includes helpers to read the credits a call used
+    and to page through a whole season. An API key is required; free accounts
+    are available at <https://app.sportsdatahq.com/signup>.
+License: MIT + file LICENSE
+URL: https://github.com/sports-data-hq/sportsdatahq-r, https://sportsdatahq.com, https://puckapi.com, https://endzoneapi.com,
+    https://dunkapi.com, https://fastballapi.com, https://strikerapi.com,
+    https://acesapi.com, https://birdieapi.com, https://fighterapi.com,
+    https://yorkerapi.com
+BugReports: https://github.com/sports-data-hq/sportsdatahq-r/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 4.1.0)
+Imports: httr2 (>= 1.0.0), jsonlite, utils
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0), withr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

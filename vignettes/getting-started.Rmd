@@ -1,0 +1,112 @@
+---
+title: "Getting started"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+The sportsdatahq package reads sports data from the SportsDataHQ web services:
+NBA, NFL, NHL, MLB, soccer, tennis, golf, MMA and cricket. This vignette shows
+the basics. None of the code runs when the vignette is built, because every call
+needs an API key and uses credits.
+
+## Get a key
+
+Create a free account at <https://app.sportsdatahq.com/signup>. Free accounts
+receive credits every month. Put the key in an environment variable for the
+session, or in `~/.Renviron` to keep it:
+
+```{r key}
+Sys.setenv(SPORTSDATAHQ_API_KEY = "your-key-here")
+```
+
+A key that starts with `sk_sdhq_` works for every sport. A key issued by one
+sport's own site works for that sport.
+
+## Call a tool
+
+Each tool has a function named after its sport, for example `nba_get_standings()`.
+Responses that hold rows come back as data frames:
+
+```{r standings}
+library(sportsdatahq)
+
+standings <- nba_get_standings(season = 2025)
+head(standings[, c("abbrev", "wins", "losses")])
+```
+
+Nested fields are flattened into columns such as `home.wins`. The rest of the
+response, such as a count or a note, is kept in `attr(standings, "sdhq_meta")`.
+
+Required arguments come first and the optional filters follow:
+
+```{r odds}
+odds <- nba_get_odds(game_id = "0022500001")
+```
+
+A response with no rows, such as one player's profile, comes back as a list:
+
+```{r player}
+player <- nba_get_player(player_id = "2544")
+player$name
+```
+
+`sdhq_call()` does the same thing by tool name, which is handy for a parameter
+a wrapper does not list yet:
+
+```{r call}
+sdhq_call("nhl", "get_standings", season = 2026)
+```
+
+## Credits
+
+Every tool costs credits. `sdhq_tools()` lists the price of each one so you can
+plan a job:
+
+```{r tools}
+sdhq_tools("nba")
+subset(sdhq_tools(), credits >= 25)
+```
+
+After a call, `sdhq_credits()` reports what it cost and what is left:
+
+```{r credits}
+sdhq_credits()
+#> $used
+#> [1] 2
+#>
+#> $remaining
+#> [1] 498
+```
+
+## Load a whole season
+
+`sdhq_load_season()` pages through a list-style tool and binds the pages. It
+tells you the worst-case cost first and stops at `max_calls`:
+
+```{r season}
+sdhq_datasets()
+
+games <- sdhq_load_season("nba", "games", season = 2025, max_calls = 10)
+attr(games, "complete")
+attr(games, "credits")
+```
+
+## Errors
+
+Failed calls raise errors you can catch by class: `sdhq_auth_error` for a bad
+or missing key, `sdhq_credits_error` when the account is out of credits, and
+`sdhq_rate_limit_error` for rate limiting (calls are retried first).
+
+```{r errors}
+tryCatch(
+  nba_get_standings(season = 2025),
+  sdhq_credits_error = function(e) message("Out of credits: ", conditionMessage(e))
+)
+```
