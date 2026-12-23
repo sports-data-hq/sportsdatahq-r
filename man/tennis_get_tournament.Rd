@@ -7,6 +7,7 @@
 tennis_get_tournament(
   tournament_id,
   draw = NULL,
+  season = NULL,
   league = NULL,
   ...,
   key = Sys.getenv("SPORTSDATAHQ_API_KEY"),
@@ -15,10 +16,14 @@ tennis_get_tournament(
 )
 }
 \arguments{
-\item{tournament_id}{Tournament edition id from list_tournaments, e.g. "188-2025"
+\item{tournament_id}{Tournament edition id from list_tournaments, e.g. "188-2025", or a
+name such as "Australian Open" (the edition on now, else the next, else the latest)
 (string).}
 
 \item{draw}{Which draw (default main) (string, optional).}
+
+\item{season}{Year, to pick an edition when tournament_id is a name (string or number,
+optional).}
 
 \item{league}{League. Defaults to tennis. One of: tennis, wta (string, optional).}
 
@@ -64,6 +69,7 @@ Other tennis functions:
 \code{\link[=tennis_get_rankings]{tennis_get_rankings()}},
 \code{\link[=tennis_get_ratings]{tennis_get_ratings()}},
 \code{\link[=tennis_get_schedule]{tennis_get_schedule()}},
+\code{\link[=tennis_get_slate]{tennis_get_slate()}},
 \code{\link[=tennis_get_surface_splits]{tennis_get_surface_splits()}},
 \code{\link[=tennis_list_tournaments]{tennis_list_tournaments()}},
 \code{\link[=tennis_search_players]{tennis_search_players()}}

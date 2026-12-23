@@ -24,8 +24,8 @@ nba_get_book_accuracy(
 \item{estimate_only}{Return what this call would cost, without charging or running it
 (TRUE or FALSE, optional).}
 
-\item{league}{League. Defaults to nba. One of: nba, wnba, ncaam, ncaaw, nbl, gleague
-(string, optional).}
+\item{league}{League. Defaults to nba. One of: nba, wnba, ncaam, ncaaw, nbl (string,
+optional).}
 
 \item{...}{Arguments of the tool, by name, for example \code{season = 2025}.
 \code{NULL} values are dropped.}
@@ -69,6 +69,7 @@ Other nba functions:
 \code{\link[=nba_get_fantasy_points]{nba_get_fantasy_points()}},
 \code{\link[=nba_get_game]{nba_get_game()}},
 \code{\link[=nba_get_game_probabilities]{nba_get_game_probabilities()}},
+\code{\link[=nba_get_game_revisions]{nba_get_game_revisions()}},
 \code{\link[=nba_get_injuries]{nba_get_injuries()}},
 \code{\link[=nba_get_leaders]{nba_get_leaders()}},
 \code{\link[=nba_get_line_at_time]{nba_get_line_at_time()}},
@@ -77,11 +78,13 @@ Other nba functions:
 \code{\link[=nba_get_lineups]{nba_get_lineups()}},
 \code{\link[=nba_get_market_odds]{nba_get_market_odds()}},
 \code{\link[=nba_get_odds]{nba_get_odds()}},
+\code{\link[=nba_get_officials]{nba_get_officials()}},
 \code{\link[=nba_get_player]{nba_get_player()}},
 \code{\link[=nba_get_player_games]{nba_get_player_games()}},
 \code{\link[=nba_get_player_impact]{nba_get_player_impact()}},
 \code{\link[=nba_get_player_props]{nba_get_player_props()}},
 \code{\link[=nba_get_plays]{nba_get_plays()}},
+\code{\link[=nba_get_predictions]{nba_get_predictions()}},
 \code{\link[=nba_get_projected_field]{nba_get_projected_field()}},
 \code{\link[=nba_get_prop_backtest]{nba_get_prop_backtest()}},
 \code{\link[=nba_get_prop_correlation]{nba_get_prop_correlation()}},
@@ -95,14 +98,20 @@ Other nba functions:
 \code{\link[=nba_get_result_status]{nba_get_result_status()}},
 \code{\link[=nba_get_roster]{nba_get_roster()}},
 \code{\link[=nba_get_schedule]{nba_get_schedule()}},
+\code{\link[=nba_get_season_file]{nba_get_season_file()}},
 \code{\link[=nba_get_season_projections]{nba_get_season_projections()}},
 \code{\link[=nba_get_shot_chart]{nba_get_shot_chart()}},
+\code{\link[=nba_get_slate]{nba_get_slate()}},
 \code{\link[=nba_get_standings]{nba_get_standings()}},
 \code{\link[=nba_get_starting_lineups]{nba_get_starting_lineups()}},
 \code{\link[=nba_get_strength_of_schedule]{nba_get_strength_of_schedule()}},
 \code{\link[=nba_get_team_stats]{nba_get_team_stats()}},
+\code{\link[=nba_get_watch_feed]{nba_get_watch_feed()}},
 \code{\link[=nba_list_games]{nba_list_games()}},
 \code{\link[=nba_list_teams]{nba_list_teams()}},
-\code{\link[=nba_search_players]{nba_search_players()}}
+\code{\link[=nba_list_watches]{nba_list_watches()}},
+\code{\link[=nba_search_players]{nba_search_players()}},
+\code{\link[=nba_unwatch]{nba_unwatch()}},
+\code{\link[=nba_watch]{nba_watch()}}
 }
 \concept{nba functions}

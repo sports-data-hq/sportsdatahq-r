@@ -66,6 +66,7 @@ Other nhl functions:
 \code{\link[=nhl_get_fantasy_points]{nhl_get_fantasy_points()}},
 \code{\link[=nhl_get_game_detail]{nhl_get_game_detail()}},
 \code{\link[=nhl_get_game_probabilities]{nhl_get_game_probabilities()}},
+\code{\link[=nhl_get_game_revisions]{nhl_get_game_revisions()}},
 \code{\link[=nhl_get_games]{nhl_get_games()}},
 \code{\link[=nhl_get_goalie_stats]{nhl_get_goalie_stats()}},
 \code{\link[=nhl_get_head_to_head]{nhl_get_head_to_head()}},
@@ -76,6 +77,7 @@ Other nhl functions:
 \code{\link[=nhl_get_lines]{nhl_get_lines()}},
 \code{\link[=nhl_get_market_odds]{nhl_get_market_odds()}},
 \code{\link[=nhl_get_odds]{nhl_get_odds()}},
+\code{\link[=nhl_get_officials]{nhl_get_officials()}},
 \code{\link[=nhl_get_player_game_log]{nhl_get_player_game_log()}},
 \code{\link[=nhl_get_player_props]{nhl_get_player_props()}},
 \code{\link[=nhl_get_player_stats]{nhl_get_player_stats()}},
@@ -90,15 +92,21 @@ Other nhl functions:
 \code{\link[=nhl_get_rest_and_travel]{nhl_get_rest_and_travel()}},
 \code{\link[=nhl_get_result_status]{nhl_get_result_status()}},
 \code{\link[=nhl_get_schedule]{nhl_get_schedule()}},
+\code{\link[=nhl_get_season_file]{nhl_get_season_file()}},
 \code{\link[=nhl_get_shifts]{nhl_get_shifts()}},
 \code{\link[=nhl_get_shot_map]{nhl_get_shot_map()}},
 \code{\link[=nhl_get_situation_time]{nhl_get_situation_time()}},
 \code{\link[=nhl_get_skater_season_stats]{nhl_get_skater_season_stats()}},
+\code{\link[=nhl_get_slate]{nhl_get_slate()}},
 \code{\link[=nhl_get_standings]{nhl_get_standings()}},
 \code{\link[=nhl_get_starting_goalies]{nhl_get_starting_goalies()}},
 \code{\link[=nhl_get_strength_of_schedule]{nhl_get_strength_of_schedule()}},
 \code{\link[=nhl_get_team_stats]{nhl_get_team_stats()}},
+\code{\link[=nhl_get_watch_feed]{nhl_get_watch_feed()}},
 \code{\link[=nhl_list_teams]{nhl_list_teams()}},
-\code{\link[=nhl_search_players]{nhl_search_players()}}
+\code{\link[=nhl_list_watches]{nhl_list_watches()}},
+\code{\link[=nhl_search_players]{nhl_search_players()}},
+\code{\link[=nhl_unwatch]{nhl_unwatch()}},
+\code{\link[=nhl_watch]{nhl_watch()}}
 }
 \concept{nhl functions}

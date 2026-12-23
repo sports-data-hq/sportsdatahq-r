@@ -5,7 +5,8 @@
 \title{Lineups (Soccer)}
 \usage{
 soccer_get_lineups(
-  game_id,
+  game_id = NULL,
+  game_ids = NULL,
   league = NULL,
   ...,
   key = Sys.getenv("SPORTSDATAHQ_API_KEY"),
@@ -14,7 +15,11 @@ soccer_get_lineups(
 )
 }
 \arguments{
-\item{game_id}{Match id, from list_games or get_schedule (string).}
+\item{game_id}{One match, from list_games or get_schedule (string, optional).}
+
+\item{game_ids}{Up to 25 matches in one call, results grouped by match (each as game_id
+would return it). Not with game_id. Costs the per-match price for every match that
+returned lineups (value, optional).}
 
 \item{league}{League. Defaults to soccer. One of: soccer, mls, laliga, seriea,
 bundesliga, ligue1, ucl, championship, nwsl, ligamx, uel, uecl, eredivisie, primeira,
@@ -44,14 +49,17 @@ formation slots, the substitutes used with the minute they came on (and who went
 when), and the unused bench. Before kick-off it returns the club-confirmed team sheet
 (source live) from about an hour before the match, or our own capture of it (source
 snapshot) when the live sheet cannot be fetched; until clubs publish, lineups is empty
-with a note and nothing is charged.
+with a note and nothing is charged. Up to 25 matches at once with game_ids: results
+grouped by match, each as game_id would return it. Costs 5 credits per call, or per match
+with game_ids (per match that returned lineups; a match with none yet or an id we do not
+hold is listed under not_found and not charged).
 }
 \details{
 Costs 5 credits per call.
 }
 \examples{
 \dontrun{
-soccer_get_lineups(game_id = "...")
+soccer_get_lineups()
 }
 }
 \seealso{
@@ -65,6 +73,7 @@ Other soccer functions:
 \code{\link[=soccer_get_fantasy_points]{soccer_get_fantasy_points()}},
 \code{\link[=soccer_get_game]{soccer_get_game()}},
 \code{\link[=soccer_get_game_probabilities]{soccer_get_game_probabilities()}},
+\code{\link[=soccer_get_game_revisions]{soccer_get_game_revisions()}},
 \code{\link[=soccer_get_head_to_head]{soccer_get_head_to_head()}},
 \code{\link[=soccer_get_injuries]{soccer_get_injuries()}},
 \code{\link[=soccer_get_leaders]{soccer_get_leaders()}},
@@ -72,9 +81,11 @@ Other soccer functions:
 \code{\link[=soccer_get_line_movement]{soccer_get_line_movement()}},
 \code{\link[=soccer_get_market_odds]{soccer_get_market_odds()}},
 \code{\link[=soccer_get_odds]{soccer_get_odds()}},
+\code{\link[=soccer_get_officials]{soccer_get_officials()}},
 \code{\link[=soccer_get_player]{soccer_get_player()}},
 \code{\link[=soccer_get_player_games]{soccer_get_player_games()}},
 \code{\link[=soccer_get_player_props]{soccer_get_player_props()}},
+\code{\link[=soccer_get_predictions]{soccer_get_predictions()}},
 \code{\link[=soccer_get_prop_backtest]{soccer_get_prop_backtest()}},
 \code{\link[=soccer_get_prop_correlation]{soccer_get_prop_correlation()}},
 \code{\link[=soccer_get_prop_history]{soccer_get_prop_history()}},
@@ -85,14 +96,20 @@ Other soccer functions:
 \code{\link[=soccer_get_result_status]{soccer_get_result_status()}},
 \code{\link[=soccer_get_schedule]{soccer_get_schedule()}},
 \code{\link[=soccer_get_scoring_projections]{soccer_get_scoring_projections()}},
+\code{\link[=soccer_get_season_file]{soccer_get_season_file()}},
 \code{\link[=soccer_get_season_projections]{soccer_get_season_projections()}},
 \code{\link[=soccer_get_shot_map]{soccer_get_shot_map()}},
+\code{\link[=soccer_get_slate]{soccer_get_slate()}},
 \code{\link[=soccer_get_squad]{soccer_get_squad()}},
 \code{\link[=soccer_get_standings]{soccer_get_standings()}},
 \code{\link[=soccer_get_strength_of_schedule]{soccer_get_strength_of_schedule()}},
 \code{\link[=soccer_get_team_stats]{soccer_get_team_stats()}},
+\code{\link[=soccer_get_watch_feed]{soccer_get_watch_feed()}},
 \code{\link[=soccer_list_games]{soccer_list_games()}},
 \code{\link[=soccer_list_teams]{soccer_list_teams()}},
-\code{\link[=soccer_search_players]{soccer_search_players()}}
+\code{\link[=soccer_list_watches]{soccer_list_watches()}},
+\code{\link[=soccer_search_players]{soccer_search_players()}},
+\code{\link[=soccer_unwatch]{soccer_unwatch()}},
+\code{\link[=soccer_watch]{soccer_watch()}}
 }
 \concept{soccer functions}

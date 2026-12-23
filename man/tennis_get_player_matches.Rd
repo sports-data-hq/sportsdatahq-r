@@ -11,6 +11,7 @@ tennis_get_player_matches(
   opponent_id = NULL,
   tournament_id = NULL,
   draw = NULL,
+  status = NULL,
   limit = NULL,
   offset = NULL,
   league = NULL,
@@ -21,17 +22,22 @@ tennis_get_player_matches(
 )
 }
 \arguments{
-\item{player_id}{Player id from search_players (string).}
+\item{player_id}{Player id from search_players, or a name such as "Alcaraz" (read as the
+most-played match; the answer says who) (string).}
 
 \item{season}{Year (string or number, optional).}
 
 \item{surface}{surface (string, optional).}
 
-\item{opponent_id}{Only matches against this player (string, optional).}
+\item{opponent_id}{Only matches against this player (id or name) (string, optional).}
 
 \item{tournament_id}{Only this tournament edition, e.g. "188-2025" (string, optional).}
 
 \item{draw}{draw (string, optional).}
+
+\item{status}{scheduled: the player's upcoming matches, next first ("who does X play
+next": status scheduled, limit 1). live: in play now. final: played. Default all, newest
+first (string, optional).}
 
 \item{limit}{Max matches (default 50) (integer, optional).}
 
@@ -79,6 +85,7 @@ Other tennis functions:
 \code{\link[=tennis_get_rankings]{tennis_get_rankings()}},
 \code{\link[=tennis_get_ratings]{tennis_get_ratings()}},
 \code{\link[=tennis_get_schedule]{tennis_get_schedule()}},
+\code{\link[=tennis_get_slate]{tennis_get_slate()}},
 \code{\link[=tennis_get_surface_splits]{tennis_get_surface_splits()}},
 \code{\link[=tennis_get_tournament]{tennis_get_tournament()}},
 \code{\link[=tennis_list_tournaments]{tennis_list_tournaments()}},

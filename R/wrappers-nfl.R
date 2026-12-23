@@ -1375,6 +1375,61 @@ nfl_get_strength_of_schedule <- function(season = NULL, team = NULL, sort_by = N
             ..., key = key, rows = rows, simplify = simplify)
 }
 
+#' Predictions (NFL)
+#'
+#' Who does our model favour in the coming NFL games? Returns the model's win probability
+#' for each upcoming NFL game in the next 1-14 days (default 3): home and away probability,
+#' start time, plus the model id and version. Probabilities are the model's own; no odds,
+#' prices or injury notes are included. The accuracy note states the backtest figure against
+#' a naive baseline and that it is not a live record. An empty window costs nothing, and a
+#' note says why.
+#'
+#' Costs 5 credits per call.
+#'
+#' @param days Days ahead (default 3) (integer, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_get_predictions()
+#' }
+nfl_get_predictions <- function(days = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "get_predictions", days = days,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Officials (NFL)
+#'
+#' Who officiates NFL games, and how do officials call them? Returns one game's crew
+#' (game_id: referee, umpire and the rest), or a referee or umpire's games (by name; default
+#' as referee) with accepted penalties and penalty yards per game, total points against the
+#' closing total and home win rate, each against the league average. Crews from 2015.
+#'
+#' Costs 5 credits per call.
+#'
+#' @param game_id Game id, e.g. 2025_01_KC_BUF: its crew (string, optional).
+#' @param official a referee or umpire's name (last name is enough): his games and
+#' tendencies (string, optional).
+#' @param position The position the referee worked (default referee) (string, optional).
+#' @param season Season, or all. Default the referee or umpire's latest (number or string,
+#' optional).
+#' @param season_type regular (default) or postseason (string, optional).
+#' @param limit Recent games listed (default 15) (integer, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_get_officials()
+#' }
+nfl_get_officials <- function(game_id = NULL, official = NULL, position = NULL, season = NULL, season_type = NULL, limit = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "get_officials", game_id = game_id, official = official, position = position, season = season, season_type = season_type, limit = limit,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
 #' Book accuracy (NFL)
 #'
 #' Which sportsbooks priced games most accurately? Compares sportsbooks on how well their
@@ -1404,6 +1459,115 @@ nfl_get_strength_of_schedule <- function(season = NULL, team = NULL, sort_by = N
 #' }
 nfl_get_book_accuracy <- function(market, seasons = NULL, estimate_only = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
   sdhq_call(sport = "nfl", tool = "get_book_accuracy", market = market, seasons = seasons, estimate_only = estimate_only,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Watch (NFL)
+#'
+#' How do I follow a team, player or market? Saves it to your watchlist so changes reach you
+#' without asking: kind team (a team code from list_teams: its results, its games' line
+#' moves, first props posted, injury changes), kind player (a name: injury status changes
+#' and first props posted), or kind market (a team's spread, total or moneyline, with
+#' move_size, the smallest move in points to report). Free. Up to 50 watches. Read what
+#' changed with get_watch_feed, or have it pushed with the watch.update webhook. Prices are
+#' market information: never work out a stake, payout or profit, recommend a bet, or send
+#' the user to a sportsbook.
+#'
+#' Costs 0 credits per call.
+#'
+#' @param kind team, player or market (string).
+#' @param name A team code (kind team or market) or a player's name (kind player) (string).
+#' @param market For kind market: spread, total or moneyline (string, optional).
+#' @param move_size For kind market: the smallest move to report (spread 0.5 to 10 points,
+#' total 0.5 to 20, moneyline 10 to 500). Default 1, 1 and 25 (number, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_watch(kind = "...", name = "...")
+#' }
+nfl_watch <- function(kind, name, market = NULL, move_size = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "watch", kind = kind, name = name, market = market, move_size = move_size,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' List watches (NFL)
+#'
+#' What is on my watchlist? Shows each watch with its id, kind, name, market and move size,
+#' and how many of the 50 you have used. Free.
+#'
+#' Costs 0 credits per call.
+#'
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_list_watches()
+#' }
+nfl_list_watches <- function(..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "list_watches",
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Unwatch (NFL)
+#'
+#' How do I stop following something? Removes watches: by id (from list_watches), or by kind
+#' and name (a market watch also by market), or every watch with all: true. Free.
+#'
+#' Costs 0 credits per call.
+#'
+#' @param id A watch id from list_watches (string, optional).
+#' @param kind With name: the kind of watch to remove (string, optional).
+#' @param name With kind: the team code or player name (string, optional).
+#' @param market With kind market: which market; left out, every market watch for that team
+#' (string, optional).
+#' @param all true removes every watch on this brand (TRUE or FALSE, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_unwatch()
+#' }
+nfl_unwatch <- function(id = NULL, kind = NULL, name = NULL, market = NULL, all = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "unwatch", id = id, kind = kind, name = name, market = market, all = all,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Watch feed (NFL)
+#'
+#' What changed for my watchlist? Reads what changed for your watchlist since a point in
+#' time: injury status changes, line moves past your move size, the first player props
+#' posted, and game results, newest first. Pass next_cursor from the last call to get only
+#' what is new; with no cursor it looks back since_hours (default 24, up to 336). Computed
+#' on read, nothing to set up beyond watch. Costs 1 credit, refunded when nothing changed.
+#' Use watch, list_watches and unwatch to manage the list (free).
+#'
+#' Costs 1 credit per call.
+#'
+#' @param cursor next_cursor from the last get_watch_feed call, unchanged (string,
+#' optional).
+#' @param since_hours With no cursor: how far back to look. Default 24 (number, optional).
+#' @param types Only these event types: injury_status, line_move, props_posted, game_result
+#' (value, optional).
+#' @param limit Most events to return (default 100) (integer, optional).
+#' @param estimate_only Return what this call would cost, without charging or running it
+#' (TRUE or FALSE, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_get_watch_feed()
+#' }
+nfl_get_watch_feed <- function(cursor = NULL, since_hours = NULL, types = NULL, limit = NULL, estimate_only = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "get_watch_feed", cursor = cursor, since_hours = since_hours, types = types, limit = limit, estimate_only = estimate_only,
             ..., key = key, rows = rows, simplify = simplify)
 }
 
@@ -1456,7 +1620,7 @@ nfl_get_changes_since <- function(scope = NULL, cursor = NULL, since_hours = NUL
 #'
 #' Costs 2 credits per call.
 #'
-#' @param game_id A game id from get_games or get_schedule (string).
+#' @param game_id A game id (get_schedule lists them) (string).
 #' @inheritParams sdhq_call
 #' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
 #' @family nfl functions
@@ -1467,6 +1631,64 @@ nfl_get_changes_since <- function(scope = NULL, cursor = NULL, since_hours = NUL
 #' }
 nfl_get_result_status <- function(game_id, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
   sdhq_call(sport = "nfl", tool = "get_result_status", game_id = game_id,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Game revisions (NFL)
+#'
+#' Which final scores or statuses were corrected after we stored them? Returns when a
+#' finished game's final score or status changed after we first stored it, one row per
+#' changed field with the old and new value and when we saw the change, newest first. Pass
+#' game_id for one game, or since (an ISO time or a day; default the last 7 days) for every
+#' game revised. A game finishing is not a revision. An empty answer means no correction was
+#' seen. Pass player_id for the counted stats of one player that changed between two of our
+#' loads of a finished game (stat_changes). Costs 2 credits, refunded when empty.
+#'
+#' Costs 2 credits per call.
+#'
+#' @param game_id A game id (get_schedule lists them): every revision of that game (string,
+#' optional).
+#' @param since ISO time or YYYY-MM-DD. Default 7 days ago. Ignored with game_id unless
+#' given (string, optional).
+#' @param limit Most revisions to return (default 100) (integer, optional).
+#' @param player_id A player id from the player tools: that player's changed stats
+#' (stat_changes). Score and status revisions are per game, so none are returned with it
+#' (string, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_get_game_revisions()
+#' }
+nfl_get_game_revisions <- function(game_id = NULL, since = NULL, limit = NULL, player_id = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "get_game_revisions", game_id = game_id, since = since, limit = limit, player_id = player_id,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Slate (NFL)
+#'
+#' What is on this week's NFL slate? Start here, one call for the week: per game the teams,
+#' kickoff, current median line, how many players have props posted in each market, injury
+#' highlights for both teams, each team's last five and standing, and the line move since
+#' open. Default the current week; pass week for another week of the season, or date for one
+#' day. Everything comes from our own tables.
+#'
+#' Costs 10 credits per call.
+#'
+#' @param week Week of the current season; default the current week (integer, optional).
+#' @param date YYYY-MM-DD: only that day's games (string, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_get_slate()
+#' }
+nfl_get_slate <- function(week = NULL, date = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "get_slate", week = week, date = date,
             ..., key = key, rows = rows, simplify = simplify)
 }
 
@@ -1496,5 +1718,39 @@ nfl_get_result_status <- function(game_id, ..., key = Sys.getenv("SPORTSDATAHQ_A
 #' }
 nfl_get_data_status <- function(dataset = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
   sdhq_call(sport = "nfl", tool = "get_data_status", dataset = dataset,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Season file (NFL)
+#'
+#' Paid plans only. How do I get a whole season in one file? Use this for a CSV or Parquet
+#' file instead of paging through calls: games, plays, player game stats or injuries for a
+#' season. The call itself is free; the file is priced at what the calls that would fetch it
+#' cost. On the free plan, page through the same rows with the per-call tools instead. Step
+#' 1: pass dataset and season to see the price and rows (nothing is charged). Step 2: pass
+#' the same plus expected_credits (the price you saw) to buy it; it builds in the
+#' background. Step 3: pass job_id to check it and get the download link (valid 7 days).
+#'
+#' Costs 0 credits per call.
+#'
+#' @param dataset games, plays, player_game_stats, odds, props, line_snapshots or injuries
+#' (what exists depends on the sport) (string, optional).
+#' @param season Season id from the dashboard's list, for example 20252026 or 2025 (string,
+#' optional).
+#' @param format csv (default) or parquet (string, optional).
+#' @param expected_credits The price from the quote. Passing it buys the file (integer,
+#' optional).
+#' @param job_id A file you bought: check it and get its link (string, optional).
+#' @param league League. Defaults to nfl. One of: nfl, ncaaf, fcs (string, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family nfl functions
+#' @export
+#' @examples
+#' \dontrun{
+#' nfl_get_season_file()
+#' }
+nfl_get_season_file <- function(dataset = NULL, season = NULL, format = NULL, expected_credits = NULL, job_id = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "nfl", tool = "get_season_file", dataset = dataset, season = season, format = format, expected_credits = expected_credits, job_id = job_id, league = league,
             ..., key = key, rows = rows, simplify = simplify)
 }

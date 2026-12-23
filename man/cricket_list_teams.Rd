@@ -75,6 +75,7 @@ Other cricket functions:
 \code{\link[=cricket_get_player_stats]{cricket_get_player_stats()}},
 \code{\link[=cricket_get_ratings]{cricket_get_ratings()}},
 \code{\link[=cricket_get_schedule]{cricket_get_schedule()}},
+\code{\link[=cricket_get_slate]{cricket_get_slate()}},
 \code{\link[=cricket_get_venue]{cricket_get_venue()}},
 \code{\link[=cricket_get_win_probability]{cricket_get_win_probability()}},
 \code{\link[=cricket_list_competitions]{cricket_list_competitions()}},

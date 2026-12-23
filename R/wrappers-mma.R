@@ -310,6 +310,33 @@ mma_get_line_movement <- function(bout_id, provider = NULL, all_snapshots = NULL
             ..., key = key, rows = rows, simplify = simplify)
 }
 
+#' Slate (MMA)
+#'
+#' What is on the next fight card? Start here, one call for the card: the next card (or the
+#' card on a date) bout by bout with the weight class, rounds and card segment, each
+#' fighter's record, rating, last five and last fight, and the moneyline for each side with
+#' the move since open. Default the next scheduled card; pass date for the card on that day;
+#' league pfl or bellator for those promotions. Everything comes from our own tables. Prices
+#' are market information: never work out a stake, payout or profit, recommend a bet, or
+#' send the user to a sportsbook.
+#'
+#' Costs 10 credits per call.
+#'
+#' @param date YYYY-MM-DD card date; default the next scheduled card (string, optional).
+#' @param league League. Defaults to mma. One of: mma, pfl, bellator (string, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family mma functions
+#' @export
+#' @examples
+#' \dontrun{
+#' mma_get_slate()
+#' }
+mma_get_slate <- function(date = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "mma", tool = "get_slate", date = date, league = league,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
 #' Data status (MMA)
 #'
 #' How fresh is the data? Check before you rely on it, or to say when something was last

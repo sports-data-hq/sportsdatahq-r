@@ -81,6 +81,7 @@ Other mlb functions:
 \code{\link[=mlb_get_player]{mlb_get_player()}},
 \code{\link[=mlb_get_player_games]{mlb_get_player_games()}},
 \code{\link[=mlb_get_player_props]{mlb_get_player_props()}},
+\code{\link[=mlb_get_predictions]{mlb_get_predictions()}},
 \code{\link[=mlb_get_probable_pitchers]{mlb_get_probable_pitchers()}},
 \code{\link[=mlb_get_prop_history]{mlb_get_prop_history()}},
 \code{\link[=mlb_get_prop_movement]{mlb_get_prop_movement()}},
@@ -88,13 +89,19 @@ Other mlb functions:
 \code{\link[=mlb_get_ratings]{mlb_get_ratings()}},
 \code{\link[=mlb_get_rest_and_travel]{mlb_get_rest_and_travel()}},
 \code{\link[=mlb_get_schedule]{mlb_get_schedule()}},
+\code{\link[=mlb_get_season_file]{mlb_get_season_file()}},
+\code{\link[=mlb_get_slate]{mlb_get_slate()}},
 \code{\link[=mlb_get_spray_chart]{mlb_get_spray_chart()}},
 \code{\link[=mlb_get_standings]{mlb_get_standings()}},
 \code{\link[=mlb_get_strength_of_schedule]{mlb_get_strength_of_schedule()}},
 \code{\link[=mlb_get_team_stats]{mlb_get_team_stats()}},
 \code{\link[=mlb_get_transactions]{mlb_get_transactions()}},
 \code{\link[=mlb_get_umpires]{mlb_get_umpires()}},
+\code{\link[=mlb_get_watch_feed]{mlb_get_watch_feed()}},
 \code{\link[=mlb_list_teams]{mlb_list_teams()}},
-\code{\link[=mlb_search_players]{mlb_search_players()}}
+\code{\link[=mlb_list_watches]{mlb_list_watches()}},
+\code{\link[=mlb_search_players]{mlb_search_players()}},
+\code{\link[=mlb_unwatch]{mlb_unwatch()}},
+\code{\link[=mlb_watch]{mlb_watch()}}
 }
 \concept{mlb functions}

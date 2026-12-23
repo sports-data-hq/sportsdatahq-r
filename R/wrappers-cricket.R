@@ -561,6 +561,33 @@ cricket_get_line_movement <- function(match_id, bookmaker = NULL, include_in_pla
             ..., key = key, rows = rows, simplify = simplify)
 }
 
+#' Slate (Cricket)
+#'
+#' What is on today in cricket? Start here, one call for the day: every fixture with the
+#' teams, format, competition and venue, each side's rating and last five, our win chance,
+#' and the match winner price for each side (and the draw, for a Test) with the move since
+#' open where prices are held. Default today (UTC); pass date for another day. Standings are
+#' not held. Everything comes from our own tables.
+#'
+#' Costs 10 credits per call.
+#'
+#' @param date YYYY-MM-DD (UTC date); default today (string, optional).
+#' @param league League. Defaults to cricket. One of: cricket, test, odi, t20i, ipl, bbl,
+#' psl, cpl, blast, hundred, sa20, ilt20, county, wbbl, wpl, hundred_women (string,
+#' optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family cricket functions
+#' @export
+#' @examples
+#' \dontrun{
+#' cricket_get_slate()
+#' }
+cricket_get_slate <- function(date = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "cricket", tool = "get_slate", date = date, league = league,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
 #' Data status (Cricket)
 #'
 #' How fresh is the data? Check before you rely on it, or to say when something was last

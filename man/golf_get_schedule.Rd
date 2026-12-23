@@ -70,6 +70,7 @@ Other golf functions:
 \code{\link[=golf_get_player_stats]{golf_get_player_stats()}},
 \code{\link[=golf_get_ratings]{golf_get_ratings()}},
 \code{\link[=golf_get_scorecard]{golf_get_scorecard()}},
+\code{\link[=golf_get_slate]{golf_get_slate()}},
 \code{\link[=golf_get_tournament_forecast]{golf_get_tournament_forecast()}},
 \code{\link[=golf_get_winner_odds]{golf_get_winner_odds()}},
 \code{\link[=golf_list_tournaments]{golf_list_tournaments()}},

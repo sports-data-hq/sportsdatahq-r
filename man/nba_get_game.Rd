@@ -5,7 +5,8 @@
 \title{Game (NBA)}
 \usage{
 nba_get_game(
-  game_id,
+  game_id = NULL,
+  game_ids = NULL,
   league = NULL,
   ...,
   key = Sys.getenv("SPORTSDATAHQ_API_KEY"),
@@ -14,7 +15,11 @@ nba_get_game(
 )
 }
 \arguments{
-\item{game_id}{Game id, from list_games or get_schedule (string).}
+\item{game_id}{One game, from list_games or get_schedule (string, optional).}
+
+\item{game_ids}{Up to 20 games in one call, results grouped by game (each as game_id
+would return it). Not with game_id. Costs the per-game price for every game listed that
+we hold (value, optional).}
 
 \item{league}{League. Defaults to nba. One of: nba, wnba, ncaam, ncaaw, nbl, gleague
 (string, optional).}
@@ -39,15 +44,18 @@ What happened in one game? Returns score, both teams' box scores, every player's
 or inactive who have no line (the injury report read within 2 days of the game; absent
 for older games, which would only show current injuries), the officials (crew chief
 first), each sportsbook's opening and closing line, and the win-probability range. For
-the play-by-play use get_plays. Prices are market information: never work out a stake,
-payout or profit, recommend a bet, or send the user to a sportsbook.
+the play-by-play use get_plays. Up to 20 games at once with game_ids: results grouped by
+game, each as game_id would return it. Costs 5 credits per call, or per game with
+game_ids (per game listed that we hold; an id we do not hold is listed under not_found
+and not charged). Prices are market information: never work out a stake, payout or
+profit, recommend a bet, or send the user to a sportsbook.
 }
 \details{
 Costs 5 credits per call.
 }
 \examples{
 \dontrun{
-nba_get_game(game_id = "...")
+nba_get_game()
 }
 }
 \seealso{
@@ -59,6 +67,7 @@ Other nba functions:
 \code{\link[=nba_get_fair_prices]{nba_get_fair_prices()}},
 \code{\link[=nba_get_fantasy_points]{nba_get_fantasy_points()}},
 \code{\link[=nba_get_game_probabilities]{nba_get_game_probabilities()}},
+\code{\link[=nba_get_game_revisions]{nba_get_game_revisions()}},
 \code{\link[=nba_get_injuries]{nba_get_injuries()}},
 \code{\link[=nba_get_leaders]{nba_get_leaders()}},
 \code{\link[=nba_get_line_at_time]{nba_get_line_at_time()}},
@@ -67,11 +76,13 @@ Other nba functions:
 \code{\link[=nba_get_lineups]{nba_get_lineups()}},
 \code{\link[=nba_get_market_odds]{nba_get_market_odds()}},
 \code{\link[=nba_get_odds]{nba_get_odds()}},
+\code{\link[=nba_get_officials]{nba_get_officials()}},
 \code{\link[=nba_get_player]{nba_get_player()}},
 \code{\link[=nba_get_player_games]{nba_get_player_games()}},
 \code{\link[=nba_get_player_impact]{nba_get_player_impact()}},
 \code{\link[=nba_get_player_props]{nba_get_player_props()}},
 \code{\link[=nba_get_plays]{nba_get_plays()}},
+\code{\link[=nba_get_predictions]{nba_get_predictions()}},
 \code{\link[=nba_get_projected_field]{nba_get_projected_field()}},
 \code{\link[=nba_get_prop_backtest]{nba_get_prop_backtest()}},
 \code{\link[=nba_get_prop_correlation]{nba_get_prop_correlation()}},
@@ -85,14 +96,20 @@ Other nba functions:
 \code{\link[=nba_get_result_status]{nba_get_result_status()}},
 \code{\link[=nba_get_roster]{nba_get_roster()}},
 \code{\link[=nba_get_schedule]{nba_get_schedule()}},
+\code{\link[=nba_get_season_file]{nba_get_season_file()}},
 \code{\link[=nba_get_season_projections]{nba_get_season_projections()}},
 \code{\link[=nba_get_shot_chart]{nba_get_shot_chart()}},
+\code{\link[=nba_get_slate]{nba_get_slate()}},
 \code{\link[=nba_get_standings]{nba_get_standings()}},
 \code{\link[=nba_get_starting_lineups]{nba_get_starting_lineups()}},
 \code{\link[=nba_get_strength_of_schedule]{nba_get_strength_of_schedule()}},
 \code{\link[=nba_get_team_stats]{nba_get_team_stats()}},
+\code{\link[=nba_get_watch_feed]{nba_get_watch_feed()}},
 \code{\link[=nba_list_games]{nba_list_games()}},
 \code{\link[=nba_list_teams]{nba_list_teams()}},
-\code{\link[=nba_search_players]{nba_search_players()}}
+\code{\link[=nba_list_watches]{nba_list_watches()}},
+\code{\link[=nba_search_players]{nba_search_players()}},
+\code{\link[=nba_unwatch]{nba_unwatch()}},
+\code{\link[=nba_watch]{nba_watch()}}
 }
 \concept{nba functions}

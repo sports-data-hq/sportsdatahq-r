@@ -23,7 +23,8 @@ tennis_get_matches(
 \arguments{
 \item{date}{UTC date, YYYY-MM-DD (string, optional).}
 
-\item{tournament_id}{Tournament edition id, e.g. "188-2025" (string, optional).}
+\item{tournament_id}{Tournament edition id, e.g. "188-2025", or a name such as
+"Australian Open" (with season for another year) (string, optional).}
 
 \item{season}{Year (string or number, optional).}
 
@@ -82,6 +83,7 @@ Other tennis functions:
 \code{\link[=tennis_get_rankings]{tennis_get_rankings()}},
 \code{\link[=tennis_get_ratings]{tennis_get_ratings()}},
 \code{\link[=tennis_get_schedule]{tennis_get_schedule()}},
+\code{\link[=tennis_get_slate]{tennis_get_slate()}},
 \code{\link[=tennis_get_surface_splits]{tennis_get_surface_splits()}},
 \code{\link[=tennis_get_tournament]{tennis_get_tournament()}},
 \code{\link[=tennis_list_tournaments]{tennis_list_tournaments()}},

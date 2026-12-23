@@ -62,16 +62,18 @@ A data frame when the response holds a rows array, otherwise a list. See \code{\
 }
 \description{
 Where did the shots come from? Returns a club's shots (or, with against, the shots it
-conceded), a player's, or one match's, for a season (default: the latest). Returns totals
-and zones (six-yard box, penalty area, outside the box, penalties) with goals, shots on
-target, xG and conversion, and every located shot with its event_id (get_events' seq for
-the same match), period, team_id, x/y, end point, outcome and xG. model_version names the
-point-in-time scale, so a change of scale is visible. xg_point_in_time is the same model
-fitted only on the league's earlier seasons, so a backtest never sees the season it
-tests; null in a league's first located season. One match also returns team_counts per
-club (shots, located, unlocated, blocked). With by_match true and a season it instead
-returns one row per team per match (for a club, or for the whole league without team)
-with those counts and shot_coverage, for the same credits.
+conceded), a player's, or one match's, for a season (default: the latest). Pass a team, a
+player or a game_id: a season alone is refused (add by_match for one row per match of the
+whole league). Returns totals and zones (six-yard box, penalty area, outside the box,
+penalties) with goals, shots on target, xG and conversion, and every located shot with
+its event_id (get_events' seq for the same match), period, team_id, x/y, end point,
+outcome and xG. model_version names the point-in-time scale, so a change of scale is
+visible. xg_point_in_time is the same model fitted only on the league's earlier seasons,
+so a backtest never sees the season it tests; null in a league's first located season.
+One match also returns team_counts per club (shots, located, unlocated, blocked). With
+by_match true and a season it instead returns one row per team per match (for a club, or
+for the whole league without team) with those counts and shot_coverage, for the same
+credits.
 }
 \details{
 Costs 10 credits per call.
@@ -92,6 +94,7 @@ Other soccer functions:
 \code{\link[=soccer_get_fantasy_points]{soccer_get_fantasy_points()}},
 \code{\link[=soccer_get_game]{soccer_get_game()}},
 \code{\link[=soccer_get_game_probabilities]{soccer_get_game_probabilities()}},
+\code{\link[=soccer_get_game_revisions]{soccer_get_game_revisions()}},
 \code{\link[=soccer_get_head_to_head]{soccer_get_head_to_head()}},
 \code{\link[=soccer_get_injuries]{soccer_get_injuries()}},
 \code{\link[=soccer_get_leaders]{soccer_get_leaders()}},
@@ -100,9 +103,11 @@ Other soccer functions:
 \code{\link[=soccer_get_lineups]{soccer_get_lineups()}},
 \code{\link[=soccer_get_market_odds]{soccer_get_market_odds()}},
 \code{\link[=soccer_get_odds]{soccer_get_odds()}},
+\code{\link[=soccer_get_officials]{soccer_get_officials()}},
 \code{\link[=soccer_get_player]{soccer_get_player()}},
 \code{\link[=soccer_get_player_games]{soccer_get_player_games()}},
 \code{\link[=soccer_get_player_props]{soccer_get_player_props()}},
+\code{\link[=soccer_get_predictions]{soccer_get_predictions()}},
 \code{\link[=soccer_get_prop_backtest]{soccer_get_prop_backtest()}},
 \code{\link[=soccer_get_prop_correlation]{soccer_get_prop_correlation()}},
 \code{\link[=soccer_get_prop_history]{soccer_get_prop_history()}},
@@ -113,13 +118,19 @@ Other soccer functions:
 \code{\link[=soccer_get_result_status]{soccer_get_result_status()}},
 \code{\link[=soccer_get_schedule]{soccer_get_schedule()}},
 \code{\link[=soccer_get_scoring_projections]{soccer_get_scoring_projections()}},
+\code{\link[=soccer_get_season_file]{soccer_get_season_file()}},
 \code{\link[=soccer_get_season_projections]{soccer_get_season_projections()}},
+\code{\link[=soccer_get_slate]{soccer_get_slate()}},
 \code{\link[=soccer_get_squad]{soccer_get_squad()}},
 \code{\link[=soccer_get_standings]{soccer_get_standings()}},
 \code{\link[=soccer_get_strength_of_schedule]{soccer_get_strength_of_schedule()}},
 \code{\link[=soccer_get_team_stats]{soccer_get_team_stats()}},
+\code{\link[=soccer_get_watch_feed]{soccer_get_watch_feed()}},
 \code{\link[=soccer_list_games]{soccer_list_games()}},
 \code{\link[=soccer_list_teams]{soccer_list_teams()}},
-\code{\link[=soccer_search_players]{soccer_search_players()}}
+\code{\link[=soccer_list_watches]{soccer_list_watches()}},
+\code{\link[=soccer_search_players]{soccer_search_players()}},
+\code{\link[=soccer_unwatch]{soccer_unwatch()}},
+\code{\link[=soccer_watch]{soccer_watch()}}
 }
 \concept{soccer functions}

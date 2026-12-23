@@ -432,6 +432,35 @@ golf_get_tournament_forecast <- function(tournament_id = NULL, limit = NULL, lea
             ..., key = key, rows = rows, simplify = simplify)
 }
 
+#' Slate (Golf)
+#'
+#' What is this week's golf event? Start here, one call for the week: the tournament with
+#' its dates, courses and defending champion, the field size, the top of the field by our
+#' rating with each player's last five results, the leaderboard once play starts, and, in a
+#' men's major week, the favourites in the outright market with median price and implied
+#' probability. Default the event on this week; pass date for the event on another day;
+#' league for another tour. Tee times are not held. Everything comes from our own tables.
+#' Prices are market information: never work out a stake, payout or profit, recommend a bet,
+#' or send the user to a sportsbook.
+#'
+#' Costs 10 credits per call.
+#'
+#' @param date YYYY-MM-DD; default this week's event (string, optional).
+#' @param league League. Defaults to golf. One of: golf, lpga, liv, dpwt, kornferry (string,
+#' optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family golf functions
+#' @export
+#' @examples
+#' \dontrun{
+#' golf_get_slate()
+#' }
+golf_get_slate <- function(date = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "golf", tool = "get_slate", date = date, league = league,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
 #' Data status (Golf)
 #'
 #' How fresh is the data? Check before you rely on it, or to say when something was last

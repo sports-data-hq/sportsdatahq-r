@@ -66,6 +66,7 @@ Other tennis functions:
 \code{\link[=tennis_get_rankings]{tennis_get_rankings()}},
 \code{\link[=tennis_get_ratings]{tennis_get_ratings()}},
 \code{\link[=tennis_get_schedule]{tennis_get_schedule()}},
+\code{\link[=tennis_get_slate]{tennis_get_slate()}},
 \code{\link[=tennis_get_tournament]{tennis_get_tournament()}},
 \code{\link[=tennis_list_tournaments]{tennis_list_tournaments()}},
 \code{\link[=tennis_search_players]{tennis_search_players()}}

@@ -9,9 +9,9 @@ test_that("a wrapper sends its tool name and only the arguments given", {
 })
 
 test_that("required arguments come first and are enforced by R", {
-  expect_equal(names(formals(nba_get_game))[1], "game_id")
+  expect_equal(names(formals(nba_get_player))[1], "player_id")
   httr2::local_mocked_responses(function(req) stop("should not be called"))
-  expect_error(nba_get_game(key = "k"), "game_id")
+  expect_error(nba_get_player(key = "k"), "player_id")
 })
 
 test_that("wrappers for other sports route to their own host", {
@@ -36,7 +36,7 @@ test_that("every tool in the registry has an exported wrapper", {
   expect_gt(nrow(tools), 200L)
   ns <- getNamespaceExports("sportsdatahq")
   expect_true(all(tools$fn %in% ns))
-  expect_true(all(tools$credits >= 1))
+  expect_true(all(tools$credits >= 0))  # the watch tools are free
   expect_equal(sdhq_tools("nba")$credits[sdhq_tools("nba")$tool == "get_standings"], 2)
 })
 

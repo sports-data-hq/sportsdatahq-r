@@ -68,6 +68,7 @@ Other golf functions:
 \code{\link[=golf_get_ratings]{golf_get_ratings()}},
 \code{\link[=golf_get_schedule]{golf_get_schedule()}},
 \code{\link[=golf_get_scorecard]{golf_get_scorecard()}},
+\code{\link[=golf_get_slate]{golf_get_slate()}},
 \code{\link[=golf_get_winner_odds]{golf_get_winner_odds()}},
 \code{\link[=golf_list_tournaments]{golf_list_tournaments()}},
 \code{\link[=golf_search_players]{golf_search_players()}}

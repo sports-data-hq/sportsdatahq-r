@@ -13,6 +13,7 @@ nba_get_fantasy_points(
   scoring = NULL,
   weights = NULL,
   compare = NULL,
+  league_settings = NULL,
   include_props = NULL,
   league = NULL,
   ...,
@@ -43,6 +44,11 @@ pf, minutes (value, optional).}
 
 \item{compare}{Also give each game's points under every named system (by_system). Default
 false (TRUE or FALSE, optional).}
+
+\item{league_settings}{Your league's scoring rules pasted as they are: an object of rule
+to points (pts, reb, ast, stl, blk, to, fgm, fgmi, ftm, ftmi, fg3m, dd, td, bonus_pt_40p)
+or one rule per line. Used instead of scoring and weights. The answer's mapping lists
+what was used, what we do not hold and what was not recognised (value, optional).}
 
 \item{include_props}{Also give each game's closing prop lines for this player (median of
 each book's last pre-game line). Default false (TRUE or FALSE, optional).}
@@ -88,6 +94,7 @@ Other nba functions:
 \code{\link[=nba_get_fair_prices]{nba_get_fair_prices()}},
 \code{\link[=nba_get_game]{nba_get_game()}},
 \code{\link[=nba_get_game_probabilities]{nba_get_game_probabilities()}},
+\code{\link[=nba_get_game_revisions]{nba_get_game_revisions()}},
 \code{\link[=nba_get_injuries]{nba_get_injuries()}},
 \code{\link[=nba_get_leaders]{nba_get_leaders()}},
 \code{\link[=nba_get_line_at_time]{nba_get_line_at_time()}},
@@ -96,11 +103,13 @@ Other nba functions:
 \code{\link[=nba_get_lineups]{nba_get_lineups()}},
 \code{\link[=nba_get_market_odds]{nba_get_market_odds()}},
 \code{\link[=nba_get_odds]{nba_get_odds()}},
+\code{\link[=nba_get_officials]{nba_get_officials()}},
 \code{\link[=nba_get_player]{nba_get_player()}},
 \code{\link[=nba_get_player_games]{nba_get_player_games()}},
 \code{\link[=nba_get_player_impact]{nba_get_player_impact()}},
 \code{\link[=nba_get_player_props]{nba_get_player_props()}},
 \code{\link[=nba_get_plays]{nba_get_plays()}},
+\code{\link[=nba_get_predictions]{nba_get_predictions()}},
 \code{\link[=nba_get_projected_field]{nba_get_projected_field()}},
 \code{\link[=nba_get_prop_backtest]{nba_get_prop_backtest()}},
 \code{\link[=nba_get_prop_correlation]{nba_get_prop_correlation()}},
@@ -114,14 +123,20 @@ Other nba functions:
 \code{\link[=nba_get_result_status]{nba_get_result_status()}},
 \code{\link[=nba_get_roster]{nba_get_roster()}},
 \code{\link[=nba_get_schedule]{nba_get_schedule()}},
+\code{\link[=nba_get_season_file]{nba_get_season_file()}},
 \code{\link[=nba_get_season_projections]{nba_get_season_projections()}},
 \code{\link[=nba_get_shot_chart]{nba_get_shot_chart()}},
+\code{\link[=nba_get_slate]{nba_get_slate()}},
 \code{\link[=nba_get_standings]{nba_get_standings()}},
 \code{\link[=nba_get_starting_lineups]{nba_get_starting_lineups()}},
 \code{\link[=nba_get_strength_of_schedule]{nba_get_strength_of_schedule()}},
 \code{\link[=nba_get_team_stats]{nba_get_team_stats()}},
+\code{\link[=nba_get_watch_feed]{nba_get_watch_feed()}},
 \code{\link[=nba_list_games]{nba_list_games()}},
 \code{\link[=nba_list_teams]{nba_list_teams()}},
-\code{\link[=nba_search_players]{nba_search_players()}}
+\code{\link[=nba_list_watches]{nba_list_watches()}},
+\code{\link[=nba_search_players]{nba_search_players()}},
+\code{\link[=nba_unwatch]{nba_unwatch()}},
+\code{\link[=nba_watch]{nba_watch()}}
 }
 \concept{nba functions}

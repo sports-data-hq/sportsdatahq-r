@@ -13,7 +13,7 @@ nfl_get_result_status(
 )
 }
 \arguments{
-\item{game_id}{A game id from get_games or get_schedule (string).}
+\item{game_id}{A game id (get_schedule lists them) (string).}
 
 \item{...}{Arguments of the tool, by name, for example \code{season = 2025}.
 \code{NULL} values are dropped.}
@@ -59,6 +59,7 @@ Other nfl functions:
 \code{\link[=nfl_get_fourth_down]{nfl_get_fourth_down()}},
 \code{\link[=nfl_get_game_detail]{nfl_get_game_detail()}},
 \code{\link[=nfl_get_game_probabilities]{nfl_get_game_probabilities()}},
+\code{\link[=nfl_get_game_revisions]{nfl_get_game_revisions()}},
 \code{\link[=nfl_get_games]{nfl_get_games()}},
 \code{\link[=nfl_get_head_to_head]{nfl_get_head_to_head()}},
 \code{\link[=nfl_get_injuries]{nfl_get_injuries()}},
@@ -68,11 +69,13 @@ Other nfl functions:
 \code{\link[=nfl_get_live_win_probability]{nfl_get_live_win_probability()}},
 \code{\link[=nfl_get_market_odds]{nfl_get_market_odds()}},
 \code{\link[=nfl_get_odds]{nfl_get_odds()}},
+\code{\link[=nfl_get_officials]{nfl_get_officials()}},
 \code{\link[=nfl_get_player_leaders]{nfl_get_player_leaders()}},
 \code{\link[=nfl_get_player_props]{nfl_get_player_props()}},
 \code{\link[=nfl_get_player_stats]{nfl_get_player_stats()}},
 \code{\link[=nfl_get_playoff_projections]{nfl_get_playoff_projections()}},
 \code{\link[=nfl_get_plays]{nfl_get_plays()}},
+\code{\link[=nfl_get_predictions]{nfl_get_predictions()}},
 \code{\link[=nfl_get_prop_backtest]{nfl_get_prop_backtest()}},
 \code{\link[=nfl_get_prop_correlation]{nfl_get_prop_correlation()}},
 \code{\link[=nfl_get_prop_history]{nfl_get_prop_history()}},
@@ -83,11 +86,17 @@ Other nfl functions:
 \code{\link[=nfl_get_ratings]{nfl_get_ratings()}},
 \code{\link[=nfl_get_rest_and_travel]{nfl_get_rest_and_travel()}},
 \code{\link[=nfl_get_schedule]{nfl_get_schedule()}},
+\code{\link[=nfl_get_season_file]{nfl_get_season_file()}},
+\code{\link[=nfl_get_slate]{nfl_get_slate()}},
 \code{\link[=nfl_get_snap_counts]{nfl_get_snap_counts()}},
 \code{\link[=nfl_get_standings]{nfl_get_standings()}},
 \code{\link[=nfl_get_strength_of_schedule]{nfl_get_strength_of_schedule()}},
 \code{\link[=nfl_get_team_stats]{nfl_get_team_stats()}},
+\code{\link[=nfl_get_watch_feed]{nfl_get_watch_feed()}},
 \code{\link[=nfl_list_teams]{nfl_list_teams()}},
-\code{\link[=nfl_search_players]{nfl_search_players()}}
+\code{\link[=nfl_list_watches]{nfl_list_watches()}},
+\code{\link[=nfl_search_players]{nfl_search_players()}},
+\code{\link[=nfl_unwatch]{nfl_unwatch()}},
+\code{\link[=nfl_watch]{nfl_watch()}}
 }
 \concept{nfl functions}

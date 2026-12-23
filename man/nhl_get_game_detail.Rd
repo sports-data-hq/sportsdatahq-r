@@ -5,7 +5,8 @@
 \title{Game detail (NHL)}
 \usage{
 nhl_get_game_detail(
-  game_id,
+  game_id = NULL,
+  game_ids = NULL,
   league = NULL,
   ...,
   key = Sys.getenv("SPORTSDATAHQ_API_KEY"),
@@ -14,7 +15,11 @@ nhl_get_game_detail(
 )
 }
 \arguments{
-\item{game_id}{NHL game ID (e.g. 2025020887) (string).}
+\item{game_id}{NHL game ID (e.g. 2025020887) (string, optional).}
+
+\item{game_ids}{Up to 7 games in one call, results grouped by game (each as game_id would
+return it). Not with game_id. Costs the per-game price for every game listed that we hold
+(value, optional).}
 
 \item{league}{League. Defaults to nhl. One of: nhl, pwhl, ohl, whl, qmjhl, echl, ahl,
 ushl (string, optional).}
@@ -39,18 +44,20 @@ is the game-day morning line and first is each book's first posted line, so open
 usually later; odds_note says so when both are present), the goalies who started, with
 their time on ice, and box_score counted from the plays (goals and shots by period, team
 totals, every goal with scorer and assists, each skater's and goalie's line; shootout
-attempts reported apart). Requires a game ID (get one from get_games or get_schedule).
-Odds for every regular-season and playoff game from 2019-20 on (and part of the 2019
-playoffs). Goalie starts are derived from play-by-play, so they are available for played
-games, not upcoming ones. Prices are market information: never work out a stake, payout
-or profit, recommend a bet, or send the user to a sportsbook.
+attempts reported apart). Requires a game ID (get one from get_games or get_schedule), or
+up to 7 with game_ids: results grouped by game, each as game_id would return it; an id we
+do not hold is listed under not_found and not charged, and each game that returns data
+costs the single-call price. Odds for every regular-season and playoff game from 2019-20
+on (and part of the 2019 playoffs). Goalie starts are derived from play-by-play, so they
+are available for played games, not upcoming ones. Prices are market information: never
+work out a stake, payout or profit, recommend a bet, or send the user to a sportsbook.
 }
 \details{
 Costs 10 credits per call.
 }
 \examples{
 \dontrun{
-nhl_get_game_detail(game_id = "...")
+nhl_get_game_detail()
 }
 }
 \seealso{
@@ -62,6 +69,7 @@ Other nhl functions:
 \code{\link[=nhl_get_fair_prices]{nhl_get_fair_prices()}},
 \code{\link[=nhl_get_fantasy_points]{nhl_get_fantasy_points()}},
 \code{\link[=nhl_get_game_probabilities]{nhl_get_game_probabilities()}},
+\code{\link[=nhl_get_game_revisions]{nhl_get_game_revisions()}},
 \code{\link[=nhl_get_games]{nhl_get_games()}},
 \code{\link[=nhl_get_goalie_stats]{nhl_get_goalie_stats()}},
 \code{\link[=nhl_get_head_to_head]{nhl_get_head_to_head()}},
@@ -72,6 +80,7 @@ Other nhl functions:
 \code{\link[=nhl_get_lines]{nhl_get_lines()}},
 \code{\link[=nhl_get_market_odds]{nhl_get_market_odds()}},
 \code{\link[=nhl_get_odds]{nhl_get_odds()}},
+\code{\link[=nhl_get_officials]{nhl_get_officials()}},
 \code{\link[=nhl_get_player_game_log]{nhl_get_player_game_log()}},
 \code{\link[=nhl_get_player_props]{nhl_get_player_props()}},
 \code{\link[=nhl_get_player_stats]{nhl_get_player_stats()}},
@@ -87,15 +96,21 @@ Other nhl functions:
 \code{\link[=nhl_get_rest_and_travel]{nhl_get_rest_and_travel()}},
 \code{\link[=nhl_get_result_status]{nhl_get_result_status()}},
 \code{\link[=nhl_get_schedule]{nhl_get_schedule()}},
+\code{\link[=nhl_get_season_file]{nhl_get_season_file()}},
 \code{\link[=nhl_get_shifts]{nhl_get_shifts()}},
 \code{\link[=nhl_get_shot_map]{nhl_get_shot_map()}},
 \code{\link[=nhl_get_situation_time]{nhl_get_situation_time()}},
 \code{\link[=nhl_get_skater_season_stats]{nhl_get_skater_season_stats()}},
+\code{\link[=nhl_get_slate]{nhl_get_slate()}},
 \code{\link[=nhl_get_standings]{nhl_get_standings()}},
 \code{\link[=nhl_get_starting_goalies]{nhl_get_starting_goalies()}},
 \code{\link[=nhl_get_strength_of_schedule]{nhl_get_strength_of_schedule()}},
 \code{\link[=nhl_get_team_stats]{nhl_get_team_stats()}},
+\code{\link[=nhl_get_watch_feed]{nhl_get_watch_feed()}},
 \code{\link[=nhl_list_teams]{nhl_list_teams()}},
-\code{\link[=nhl_search_players]{nhl_search_players()}}
+\code{\link[=nhl_list_watches]{nhl_list_watches()}},
+\code{\link[=nhl_search_players]{nhl_search_players()}},
+\code{\link[=nhl_unwatch]{nhl_unwatch()}},
+\code{\link[=nhl_watch]{nhl_watch()}}
 }
 \concept{nhl functions}

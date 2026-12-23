@@ -7,6 +7,7 @@
 tennis_get_head_to_head(
   player_id,
   opponent_id,
+  surface = NULL,
   league = NULL,
   ...,
   key = Sys.getenv("SPORTSDATAHQ_API_KEY"),
@@ -15,9 +16,13 @@ tennis_get_head_to_head(
 )
 }
 \arguments{
-\item{player_id}{First player id (string).}
+\item{player_id}{First player: id from search_players, or a name such as "Sinner"
+(string).}
 
-\item{opponent_id}{Second player id (string).}
+\item{opponent_id}{Second player: id, or a name such as "Djokovic" (string).}
+
+\item{surface}{Only their meetings on this surface (hard, clay, grass, carpet); the
+summary counts those only (string, optional).}
 
 \item{league}{League. Defaults to tennis. One of: tennis, wta (string, optional).}
 
@@ -61,6 +66,7 @@ Other tennis functions:
 \code{\link[=tennis_get_rankings]{tennis_get_rankings()}},
 \code{\link[=tennis_get_ratings]{tennis_get_ratings()}},
 \code{\link[=tennis_get_schedule]{tennis_get_schedule()}},
+\code{\link[=tennis_get_slate]{tennis_get_slate()}},
 \code{\link[=tennis_get_surface_splits]{tennis_get_surface_splits()}},
 \code{\link[=tennis_get_tournament]{tennis_get_tournament()}},
 \code{\link[=tennis_list_tournaments]{tennis_list_tournaments()}},

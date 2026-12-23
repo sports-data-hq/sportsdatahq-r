@@ -1,7 +1,7 @@
 Package: sportsdatahq
 Type: Package
 Title: Sports Data from the 'SportsDataHQ' Web Services
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("Noah Owsiany", email = "support@sportsdatahq.com", role = c("aut", "cre")),
     person("OWSH Unlimited LLC", role = "cph"))
@@ -14,11 +14,11 @@ Description: Client for the 'SportsDataHQ' sports data web services. Provides on
     and to page through a whole season. An API key is required; free accounts
     are available at <https://app.sportsdatahq.com/signup>.
 License: MIT + file LICENSE
-URL: https://github.com/sports-data-hq/sportsdatahq-r, https://sportsdatahq.com, https://puckapi.com, https://endzoneapi.com,
+URL: https://sportsdatahq.com, https://puckapi.com, https://endzoneapi.com,
     https://dunkapi.com, https://fastballapi.com, https://strikerapi.com,
     https://acesapi.com, https://birdieapi.com, https://fighterapi.com,
     https://yorkerapi.com
-BugReports: https://github.com/sports-data-hq/sportsdatahq-r/issues
+BugReports: https://sportsdatahq.com/docs
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1.0)

@@ -68,6 +68,7 @@ Other mma functions:
 \code{\link[=mma_get_line_movement]{mma_get_line_movement()}},
 \code{\link[=mma_get_odds]{mma_get_odds()}},
 \code{\link[=mma_get_ratings]{mma_get_ratings()}},
+\code{\link[=mma_get_slate]{mma_get_slate()}},
 \code{\link[=mma_list_events]{mma_list_events()}},
 \code{\link[=mma_search_fighters]{mma_search_fighters()}}
 }

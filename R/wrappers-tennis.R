@@ -40,9 +40,12 @@ tennis_list_tournaments <- function(season = NULL, surface = NULL, status = NULL
 #'
 #' Costs 2 credits per call.
 #'
-#' @param tournament_id Tournament edition id from list_tournaments, e.g. "188-2025"
+#' @param tournament_id Tournament edition id from list_tournaments, e.g. "188-2025", or a
+#' name such as "Australian Open" (the edition on now, else the next, else the latest)
 #' (string).
 #' @param draw Which draw (default main) (string, optional).
+#' @param season Year, to pick an edition when tournament_id is a name (string or number,
+#' optional).
 #' @param league League. Defaults to tennis. One of: tennis, wta (string, optional).
 #' @inheritParams sdhq_call
 #' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
@@ -52,8 +55,8 @@ tennis_list_tournaments <- function(season = NULL, surface = NULL, status = NULL
 #' \dontrun{
 #' tennis_get_tournament(tournament_id = "...")
 #' }
-tennis_get_tournament <- function(tournament_id, draw = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
-  sdhq_call(sport = "tennis", tool = "get_tournament", tournament_id = tournament_id, draw = draw, league = league,
+tennis_get_tournament <- function(tournament_id, draw = NULL, season = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "tennis", tool = "get_tournament", tournament_id = tournament_id, draw = draw, season = season, league = league,
             ..., key = key, rows = rows, simplify = simplify)
 }
 
@@ -68,7 +71,8 @@ tennis_get_tournament <- function(tournament_id, draw = NULL, league = NULL, ...
 #' Costs 2 credits per call.
 #'
 #' @param date UTC date, YYYY-MM-DD (string, optional).
-#' @param tournament_id Tournament edition id, e.g. "188-2025" (string, optional).
+#' @param tournament_id Tournament edition id, e.g. "188-2025", or a name such as
+#' "Australian Open" (with season for another year) (string, optional).
 #' @param season Year (string or number, optional).
 #' @param round Round name as listed, e.g. "Final", "Semifinal", "Round 1" (string,
 #' optional).
@@ -216,12 +220,16 @@ tennis_get_player <- function(player_id, league = NULL, ..., key = Sys.getenv("S
 #'
 #' Costs 5 credits per call.
 #'
-#' @param player_id Player id from search_players (string).
+#' @param player_id Player id from search_players, or a name such as "Alcaraz" (read as the
+#' most-played match; the answer says who) (string).
 #' @param season Year (string or number, optional).
 #' @param surface surface (string, optional).
-#' @param opponent_id Only matches against this player (string, optional).
+#' @param opponent_id Only matches against this player (id or name) (string, optional).
 #' @param tournament_id Only this tournament edition, e.g. "188-2025" (string, optional).
 #' @param draw draw (string, optional).
+#' @param status scheduled: the player's upcoming matches, next first ("who does X play
+#' next": status scheduled, limit 1). live: in play now. final: played. Default all, newest
+#' first (string, optional).
 #' @param limit Max matches (default 50) (integer, optional).
 #' @param offset offset (integer, optional).
 #' @param league League. Defaults to tennis. One of: tennis, wta (string, optional).
@@ -233,8 +241,8 @@ tennis_get_player <- function(player_id, league = NULL, ..., key = Sys.getenv("S
 #' \dontrun{
 #' tennis_get_player_matches(player_id = "...")
 #' }
-tennis_get_player_matches <- function(player_id, season = NULL, surface = NULL, opponent_id = NULL, tournament_id = NULL, draw = NULL, limit = NULL, offset = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
-  sdhq_call(sport = "tennis", tool = "get_player_matches", player_id = player_id, season = season, surface = surface, opponent_id = opponent_id, tournament_id = tournament_id, draw = draw, limit = limit, offset = offset, league = league,
+tennis_get_player_matches <- function(player_id, season = NULL, surface = NULL, opponent_id = NULL, tournament_id = NULL, draw = NULL, status = NULL, limit = NULL, offset = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "tennis", tool = "get_player_matches", player_id = player_id, season = season, surface = surface, opponent_id = opponent_id, tournament_id = tournament_id, draw = draw, status = status, limit = limit, offset = offset, league = league,
             ..., key = key, rows = rows, simplify = simplify)
 }
 
@@ -247,8 +255,11 @@ tennis_get_player_matches <- function(player_id, season = NULL, surface = NULL, 
 #'
 #' Costs 3 credits per call.
 #'
-#' @param player_id First player id (string).
-#' @param opponent_id Second player id (string).
+#' @param player_id First player: id from search_players, or a name such as "Sinner"
+#' (string).
+#' @param opponent_id Second player: id, or a name such as "Djokovic" (string).
+#' @param surface Only their meetings on this surface (hard, clay, grass, carpet); the
+#' summary counts those only (string, optional).
 #' @param league League. Defaults to tennis. One of: tennis, wta (string, optional).
 #' @inheritParams sdhq_call
 #' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
@@ -258,8 +269,8 @@ tennis_get_player_matches <- function(player_id, season = NULL, surface = NULL, 
 #' \dontrun{
 #' tennis_get_head_to_head(player_id = "...", opponent_id = "...")
 #' }
-tennis_get_head_to_head <- function(player_id, opponent_id, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
-  sdhq_call(sport = "tennis", tool = "get_head_to_head", player_id = player_id, opponent_id = opponent_id, league = league,
+tennis_get_head_to_head <- function(player_id, opponent_id, surface = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "tennis", tool = "get_head_to_head", player_id = player_id, opponent_id = opponent_id, surface = surface, league = league,
             ..., key = key, rows = rows, simplify = simplify)
 }
 
@@ -409,6 +420,33 @@ tennis_get_ratings <- function(surface = NULL, active_since = NULL, limit = NULL
 #' }
 tennis_get_odds <- function(match_id = NULL, tournament_id = NULL, date = NULL, end_date = NULL, limit = NULL, offset = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
   sdhq_call(sport = "tennis", tool = "get_odds", match_id = match_id, tournament_id = tournament_id, date = date, end_date = end_date, limit = limit, offset = offset, league = league,
+            ..., key = key, rows = rows, simplify = simplify)
+}
+
+#' Slate (Tennis)
+#'
+#' What is on today's tennis slate? Start here, one call for the day: every singles match
+#' with the tournament, surface, round and start time, each player's ranking and last five,
+#' the head to head with the last meeting, and the moneyline for each player with the move
+#' since open where lines are held. Default today (UTC); pass date for another day. Both
+#' tours by default, each match labelled atp or wta; pass league "atp" or "wta" for one
+#' tour. Everything comes from our own tables. Prices are market information: never work out
+#' a stake, payout or profit, recommend a bet, or send the user to a sportsbook.
+#'
+#' Costs 10 credits per call.
+#'
+#' @param date YYYY-MM-DD (UTC date); default today (string, optional).
+#' @param league League. Defaults to tennis. One of: tennis, wta (string, optional).
+#' @inheritParams sdhq_call
+#' @return A data frame when the response holds a rows array, otherwise a list. See [sdhq_call()].
+#' @family tennis functions
+#' @export
+#' @examples
+#' \dontrun{
+#' tennis_get_slate()
+#' }
+tennis_get_slate <- function(date = NULL, league = NULL, ..., key = Sys.getenv("SPORTSDATAHQ_API_KEY"), rows = NULL, simplify = TRUE) {
+  sdhq_call(sport = "tennis", tool = "get_slate", date = date, league = league,
             ..., key = key, rows = rows, simplify = simplify)
 }
 
